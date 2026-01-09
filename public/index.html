@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clasament ETS</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width:900px; margin:20px auto; padding:10px; }
+    table { width:100%; border-collapse: collapse; margin-top:12px; }
+    th,td { padding:8px 10px; border:1px solid #ddd; text-align:left; }
+    th { background:#f4f4f4; }
+    .controls { display:flex; gap:8px; align-items:center; }
+    .small { font-size:0.9em; color:#666; }
+    form label { display:inline-block; margin-right:8px; }
+    form input { margin-left:4px; }
+  </style>
+</head>
+<body>
+  <h1>Clasament ETS</h1>
+  <div class="controls">
+    <label>Sortare:
+      <select id="sort">
+        <option value="km">Km (desc)</option>
+        <option value="profit">Profit (desc)</option>
+      </select>
+    </label>
+    <button id="refresh">Reîmprospătează</button>
+    <span class="small">Poți trimite POST la <code>/api/webhook</code> pentru a actualiza clasamentul.</span>
+  </div>
+
+  <table id="leaderboard">
+    <thead>
+      <tr><th>Rank</th><th>Username</th><th>Km</th><th>Profit</th><th>Trips</th><th>Last updated</th></tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+
+  <h3>Test Webhook (formular)</h3>
+  <form id="testForm">
+    <label>Username: <input name="username" required /></label>
+    <label>Km: <input name="km" type="number" value="100" /></label>
+    <label>Profit: <input name="profit" type="number" value="1200" /></label>
+    <button type="submit">Trimite</button>
+  </form>
+
+  <script src="/main.js"></script>
+</body>
+</html>
